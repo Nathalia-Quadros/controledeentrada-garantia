@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Controle de Garantia</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="logo-fixed" style="text-align: center; margin: 20px auto; max-width: 800px;">
+    
+    <h1 style="margin-top: 10px; font-size: 1.5em; font-family: 'Times New Roman', Times, serif;">
+      Controle de Entrada de Garantia
+    </h1>
+  </header>
+
+  <main style="max-width: 800px; margin: 0 auto; padding: 0 20px;">
+    <form id="form">
+      <input type="text" id="cliente" placeholder="Nome do Cliente" required />
+      <input type="text" id="ordemServico" placeholder="N° Ordem de Serviço" required pattern="\d+" />
+      <input type="date" id="dataEntrada" required />
+      <input type="text" id="modelo" placeholder="Modelo da Ferramenta" required />
+      <select id="status" required>
+        <option value="">Selecione o status</option>
+        <option value="Feito">Feito</option>
+        <option value="Pendente">Pendente</option>
+      </select>
+      <button type="submit">Adicionar</button>
+    </form>
+
+    <table id="tabela" style="width: 100%; margin: 20px auto; font-size: 0.9em;">
+      <thead>
+        <tr>
+          <th>Nome do Cliente</th>
+          <th>N° Ordem de Serviço</th>
+          <th>Data de Entrada</th>
+          <th>Modelo</th>
+          <th>Status</th>
+          <th>Dias Pendentes</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="tabelaCorpo">
+        <!-- As entradas serão adicionadas aqui -->
+      </tbody>
+    </table>
+
+    <div
+      class="filter-controls"
+      style="text-align: center; margin: 20px auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;"
+    >
+      <input type="text" id="filterInput" placeholder="Filtrar por cliente ou modelo" style="width: 200px;" />
+      <button type="button" onclick="aplicarFiltro()" style="padding: 8px 15px;">Filtrar</button>
+      <button type="button" onclick="ordenarTabela('asc')" style="padding: 8px 15px;">Ordenar (Mais Antigos)</button>
+      <button type="button" onclick="ordenarTabela('desc')" style="padding: 8px 15px;">Ordenar (Mais Recentes)</button>
+      <button type="button" onclick="exportarCSV()" style="padding: 8px 15px;">Exportar CSV</button>
+    </div>
+
+    <canvas id="graficoPendencias" width="400" height="200" style="margin: 20px auto; display: block;"></canvas>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
